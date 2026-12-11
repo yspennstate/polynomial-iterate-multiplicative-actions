@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+
+\title{Norm convergence of ergodic averages with one polynomial iterate and several multiplicative actions}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Charamaras, Koutsogiannis and Tsinas conjectured that for commuting invertible measure-preserving maps $T_1,\dots,T_k$, commuting
+finitely generated multiplicative actions $S_1,\dots,S_\ell$ and integer polynomials $p_1,\dots,p_k$, the averages of
+$T_1^{p_1(n)}F_1\cdots T_k^{p_k(n)}F_k\cdot S_{1,n}G_1\cdots S_{\ell,n}G_\ell$ converge in $L^2$. We prove the case
+$k=1$: for one invertible measure-preserving map $T$, any integer polynomial $p$ and any number $\ell$ of commuting
+finitely generated multiplicative actions, the averages converge in $L^2$, with no commutation assumed between $T$ and
+the multiplicative actions. When $p$ is not constant, the limit depends on the first function only through its
+projection onto the closed span of the eigenfunctions of $T$ whose eigenvalues are roots of unity. The proof extends an
+orthogonality lemma of Charamaras to several multiplicative actions and applies the convergence theorem of
+Charamaras, Koutsogiannis and Tsinas along residue classes.
+\end{abstract}
+
+\section{Introduction}
+
+Let $(X,\mu)$ be a probability space. A multiplicative action on $X$ is a family $S=(S_n)_{n\in\N}$ of measure-preserving
+maps of $X$ with $S_1=\mathrm{id}$ and $S_{mn}=S_m\circ S_n$ for all $m,n\in\N$; it is finitely generated if the set
+$\{S_p:p\text{ prime}\}$ is finite \cite[Section~1]{CKT}. Actions $S_1,\dots,S_\ell$ form a commuting system if
+$S_{i,n}S_{j,m}=S_{j,m}S_{i,n}$ for all $i,j$ and $m,n$. For a map $R$ we write $Rg=g\circ R$. Charamaras,
+Koutsogiannis and Tsinas proved that for a commuting system of finitely generated multiplicative actions the averages
+$\frac1N\sum_{n\le N}S_{1,n}G_1\cdots S_{\ell,n}G_\ell$ converge in $L^2(\mu)$ for all $G_1,\dots,G_\ell\in
+L^\infty(\mu)$ \cite[Theorem~1.1]{CKT}, and they conjectured the following mixed statement
+\cite[Conjecture~1.5]{CKT}: if $T_1,\dots,T_k$ are invertible commuting measure-preserving maps, $S_1,\dots,S_\ell$
+are invertible commuting finitely generated multiplicative actions and $p_1,\dots,p_k\in\Z[x]$, then
+\[
+ \frac1N\sum_{n=1}^N T_1^{p_1(n)}F_1\cdots T_k^{p_k(n)}F_k\cdot S_{1,n}G_1\cdots S_{\ell,n}G_\ell
+\]
+converges in $L^2(\mu)$ for all $F_1,\dots,F_k,G_1,\dots,G_\ell\in L^\infty(\mu)$. No relation between the maps $T_i$
+and the actions $S_j$ is assumed.
+
+As they note, the problem had been studied mainly for $\ell=1$ and $S_{1,n}=R^{\Omega(n)}$, where $R$ is a
+measure-preserving map and $\Omega(n)$ is the number of prime factors of $n$ counted with multiplicity
+\cite[after Conjecture~1.5]{CKT}. Charamaras proved that for an ergodic $T$ and a pretentiously ergodic finitely
+generated multiplicative action $S$ the averages of $T^nF\cdot S_nG$ converge to $\int F\,d\mu\int G\,d\mu$ for all
+bounded $F,G$ if and only if the rational spectrum of $T$ and the pretentious rational spectrum of $S$ meet only in
+$0$ \cite[Theorem~B]{C}; in particular the averages of $T_1^nF\cdot T_2^{\Omega(n)}G$ converge to $\int F\,d\mu\int
+G\,d\mu$ for ergodic invertible $T_1,T_2$ \cite[Corollary~1.33]{C}. These results do not require $T$ and $S$ to
+commute \cite[Remark~1.34]{C}, and the results of \cite[Section~1.5]{C} on the sequences $n$ and $\Omega(n)$
+remain true with $n$ replaced by a polynomial with no constant term \cite[Remark~1.38]{C}. Xiao proved convergence in $L^2$ of the averages of $T^{p_1(n)}F_1\cdots
+T^{p_k(n)}F_k\cdot R^{\Omega(n)}G$ for invertible measure-preserving $T,R$ and any $p_1,\dots,p_k\in\Z[x]$
+\cite[Theorem~1.10]{X}. Charamaras, Koutsogiannis and Tsinas suggest that some commutativity between the additive and
+the multiplicative actions might be needed for a general approach to the conjecture \cite[after Conjecture~1.5]{CKT}.
+
+We prove the case $k=1$ of the conjecture for every $\ell$. Compared with \cite[Theorem~B]{C}, the theorem below
+assumes no ergodicity of $T$ or of the actions $S_j$, allows any integer polynomial, and gives convergence also when
+the limit is not the product of the integrals. Compared with \cite[Theorem~1.10]{X}, which allows several polynomial
+iterates but a single action of the form $R^{\Omega(n)}$, it has one polynomial iterate and any number of commuting
+finitely generated multiplicative actions, of any form. As in \cite{C} and \cite{X}, no commutation between $T$ and
+the multiplicative actions is assumed.
+
+\begin{theorem}\label{thm:main}
+Let $(X,\mu)$ be a probability space, let $T$ be an invertible measure-preserving map of $X$, let $S_1,\dots,S_\ell$ be
+a commuting system of finitely generated multiplicative actions on $X$ by invertible measure-preserving maps, and let
+$p\in\Z[x]$. For all $f\in L^2(\mu)$ and $g_1,\dots,g_\ell\in L^\infty(\mu)$ the averages
+\begin{equation}\label{eq:avg}
+ A_N(f)=\frac1N\sum_{n=1}^N T^{p(n)}f\cdot S_{1,n}g_1\cdots S_{\ell,n}g_\ell
+\end{equation}
+converge in $L^2(\mu)$. If $p$ is not constant, the limit depends on $f$ only through its orthogonal projection onto
+the closed span $H$ of the eigenfunctions of $T$ whose eigenvalues are roots of unity.
+\end{theorem}
+
+Here $T$ acts on $L^2(\mu)$ by $Tf=f\circ T$, a unitary operator, and $f$ is an eigenfunction with eigenvalue $z$ if
+$Tf=zf$. The proof has two parts. For
+$f\perp H$ the averages tend to zero; this is an orthogonality lemma of Charamaras \cite[Lemma~2.15]{C}, which we
+extend to several multiplicative actions by sorting the primes according to the tuple of maps they induce, together
+with Weyl's equidistribution theorem for polynomials \cite{We}. For $f$ in $H$ the function $T^{p(n)}f$ depends only on
+the residue of $n$ modulo a fixed integer, up to a small error, and the problem reduces to the convergence of the
+multiplicative averages along a residue class. That convergence follows from \cite[Theorem~1.1]{CKT} applied to an
+extension of $X$ by a finite group of residues.
+
+\begin{remark}\label{rem:sharp}
+(a) The subspace $H$ cannot be replaced by the space of $T$-invariant functions. On $\Z/4\Z$ with the uniform measure
+let $Tx=x+1$, let $S_n=\mathrm{id}$ for all $n$, $g=1$, $p(n)=n^2$ and $f(x)=i^x$. Then $Tf=if$, so $f$ has zero
+invariant projection, while $T^{n^2}f=i^{n^2}f$ and $A_N(f)\to\frac{1+i}2f\ne0$, since $n^2\equiv0\pmod4$ for even $n$
+and $n^2\equiv1\pmod4$ for odd $n$.
+
+(b) Finite generation cannot be dropped, even when $T$ is the identity: for the multiplicative rotation by the
+Archimedean character $n^{it}$ with $t\ne0$, the averages of $S_ng$ do not converge in general \cite[discussion after
+Corollary~1.9]{C}.
+
+(c) For $\ell=1$ the extension in the proof of Lemma~\ref{lem:prog} is a single finitely generated multiplicative
+action, and Charamaras's pretentious mean ergodic theorem \cite[Theorem~A]{C} can be used there in place of
+\cite[Theorem~1.1]{CKT}.
+\end{remark}
+
+\section{The orthogonality lemma}\label{sec:orth}
+
+Write $\langle u,v\rangle=\int_Xu\overline v\,d\mu$. For $f\in L^2(\mu)$ let $\sigma_f$ be its spectral measure on the
+unit circle $\Torus$, so that $\langle T^kf,f\rangle=\int_\Torus z^k\,d\sigma_f(z)$ for $k\in\Z$. The mass of
+$\sigma_f$ at a point $z$ is the squared norm of the projection of $f$ onto the eigenspace of $z$, so $f\perp H$ if and
+only if $\sigma_f$ gives no mass to roots of unity.
+
+\begin{lemma}\label{lem:orth}
+In the setting of Theorem~\ref{thm:main}, assume that $p$ is not constant and $f\perp H$. Then $A_N(f)\to0$ in
+$L^2(\mu)$.
+\end{lemma}
+
+\begin{proof}
+Let $d\ge1$ be the degree of $p$ and $a_d\ne0$ its leading coefficient. For distinct primes $q_1,q_2$ the polynomial
+$r(m)=p(q_1m)-p(q_2m)$ has degree $d$ and leading coefficient $a_d(q_1^d-q_2^d)\ne0$. If $z=e^{2\pi i\theta}$ with
+$\theta$ irrational, then $r(m)\theta$ is a polynomial in $m$ with an irrational leading coefficient, so
+$\frac1M\sum_{m\le M}z^{r(m)}\to0$ by Weyl's theorem \cite{We}. Since $\sigma_f$ gives no mass to roots of unity and
+the sums are bounded by one, dominated convergence gives
+\begin{equation}\label{eq:weyl}
+ \lim_{M\to\infty}\frac1M\sum_{m=1}^M\big\langle T^{p(q_1m)}f,T^{p(q_2m)}f\big\rangle
+ =\lim_{M\to\infty}\int_\Torus\frac1M\sum_{m=1}^Mz^{r(m)}\,d\sigma_f(z)=0 .
+\end{equation}
+
+Each prime $q$ determines the tuple $(S_{1,q},\dots,S_{\ell,q})$, and there are finitely many such tuples. Since
+$\sum_q1/q$ diverges, some tuple $(U_1,\dots,U_\ell)$ is induced by a set $\mathcal Q$ of primes with $\sum_{q\in\mathcal Q}1/q=\infty$.
+Let $P\subset\mathcal Q$ be finite and nonempty, and put
+\[
+ h=\sum_{q\in P}\frac1q,\qquad w(n)=\sum_{q\in P}\one_{q\mid n},\qquad
+ a_n=T^{p(n)}f\cdot\prod_{j=1}^\ell S_{j,n}g_j,\qquad K=\prod_{j=1}^\ell\|g_j\|_\infty .
+\]
+The density of the integers divisible by $q$ is $1/q$, and for distinct $q,q'$ the density of those divisible by both
+is $1/(qq')$. Expanding the square,
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n=1}^N\big(w(n)-h\big)^2=\sum_{q\in P}\Big(\frac1q-\frac1{q^2}\Big)\le h .
+\]
+Since $\|a_n\|_2\le K\|f\|_2$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{eq:unweight}
+ \limsup_{N\to\infty}\Big\|hA_N(f)-\frac1N\sum_{n=1}^Nw(n)a_n\Big\|_2\le K\|f\|_2\sqrt h .
+\end{equation}
+
+For $q\in P$ and $m\in\N$ we have $S_{j,qm}=S_{j,q}\circ S_{j,m}$, so $S_{j,qm}g_j=S_{j,m}(U_jg_j)$. Writing $n=qm$,
+\[
+ \frac1N\sum_{n=1}^Nw(n)a_n=\frac1N\sum_{m=1}^N\Big(\prod_{j=1}^\ell S_{j,m}(U_jg_j)\Big)B_{m,N},\qquad
+ B_{m,N}=\sum_{\substack{q\in P\\ qm\le N}}T^{p(qm)}f .
+\]
+The product in parentheses is bounded by $K$, because each $S_{j,m}$ and $U_j$ preserves $\mu$. By the triangle and
+Cauchy--Schwarz inequalities the square of the norm of the right-hand side is at most
+\[
+ \frac{K^2}N\sum_{m=1}^N\|B_{m,N}\|_2^2 .
+\]
+Expanding $\|B_{m,N}\|_2^2$, the terms with $q=q'$ contribute $N^{-1}\sum_{q\in P}\lfloor
+N/q\rfloor\|f\|_2^2\to h\|f\|_2^2$, and for $q\ne q'$ the contribution is
+\[
+ \frac1N\sum_{m=1}^{\lfloor N/\max(q,q')\rfloor}\big\langle T^{p(qm)}f,T^{p(q'm)}f\big\rangle,
+\]
+which tends to zero by \eqref{eq:weyl}. Hence $\limsup_N\|N^{-1}\sum_nw(n)a_n\|_2\le K\|f\|_2\sqrt h$, and together
+with \eqref{eq:unweight},
+\[
+ \limsup_{N\to\infty}\|A_N(f)\|_2\le\frac{2K\|f\|_2}{\sqrt h}.
+\]
+Since $P\subset\mathcal Q$ may be chosen with $h$ as large as we like, $A_N(f)\to0$.
+\end{proof}
+
+For $\ell=1$ this is \cite[Lemma~2.15]{C} with $b=p$, and the proof is the one given there, with the primes sorted by
+tuples of maps instead of single maps. Neither $T$ nor the actions $S_j$ need to commute with one another for
+Lemma~\ref{lem:orth}; only the identity $S_{j,qm}=S_{j,q}\circ S_{j,m}$ within each action is used.
+
+\section{Residue classes}\label{sec:prog}
+
+\begin{lemma}\label{lem:prog}
+Let $S_1,\dots,S_\ell$ be as in Theorem~\ref{thm:main}, let $Q\ge1$ and $0\le r<Q$, and let $g_1,\dots,g_\ell\in
+L^\infty(\mu)$. Then
+\[
+ \frac1N\sum_{\substack{1\le n\le N\\ n\equiv r\ (\mathrm{mod}\ Q)}}\ \prod_{j=1}^\ell S_{j,n}g_j
+\]
+converges in $L^2(\mu)$.
+\end{lemma}
+
+\begin{proof}
+Put $d=\gcd(r,Q)$, with $d=Q$ when $r=0$, and $t=Q/d$, $a=r/d$, so that $\gcd(a,t)=1$. The integers $n\equiv r\pmod Q$
+are the numbers $n=dm$ with $m\equiv a\pmod t$, and $S_{j,dm}g_j=S_{j,m}(S_{j,d}g_j)$. The average is therefore
+$\lfloor N/d\rfloor/N$ times an average of the same form over $m\le\lfloor N/d\rfloor$ in the class $a$ modulo $t$,
+with $g_j$ replaced by $S_{j,d}g_j$. So we may assume that $\gcd(a,t)=1$.
+
+Let $G=(\Z/t\Z)^\times$, the trivial group when $t=1$, and let $\rho\colon\N\to G$ be the completely multiplicative
+function with $\rho(q)=q\bmod t$ for primes $q\nmid t$ and $\rho(q)=1$ for primes $q\mid t$. On $Y=X\times G$, with
+$\mu$ times the uniform measure on $G$, define
+\[
+ V_{1,m}(x,u)=(S_{1,m}x,\rho(m)u),\qquad V_{j,m}(x,u)=(S_{j,m}x,u)\quad(2\le j\le\ell).
+\]
+These are invertible measure-preserving maps, $V_{j,mn}=V_{j,m}\circ V_{j,n}$, the map $V_{j,q}$ at a prime $q$ is
+determined by $S_{j,q}$ and $\rho(q)$, which take finitely many values, and the actions $V_1,\dots,V_\ell$ commute
+because the $S_j$ commute and $G$ is abelian. By \cite[Theorem~1.1]{CKT} applied to $V_1,\dots,V_\ell$ and the
+functions $F_1(x,u)=g_1(x)\one_{u=a}$ and $F_j(x,u)=g_j(x)$ for $j\ge2$, the averages of $\prod_jV_{j,m}F_j$ converge
+in $L^2(Y)$. Restricting to the slice $u=1$, a map from $L^2(Y)$ to $L^2(\mu)$ of norm at most $\sqrt{|G|}$, we obtain
+convergence of
+\begin{equation}\label{eq:rho}
+ \frac1M\sum_{m=1}^M\one_{\rho(m)=a}\prod_{j=1}^\ell S_{j,m}g_j .
+\end{equation}
+This holds for all bounded $g_1,\dots,g_\ell$.
+
+The condition $\rho(m)=a$ does not force $\gcd(m,t)=1$. Let $D$ be the set of primes dividing $t$. By
+inclusion--exclusion, $\one_{\gcd(m,t)=1}=\sum_{E\subseteq D}(-1)^{|E|}\one_{b_E\mid m}$ with $b_E=\prod_{q\in E}q$.
+For $m=b_Ek$ we have $\rho(m)=\rho(k)$, since $\rho(q)=1$ for $q\in D$, and $S_{j,b_Ek}g_j=S_{j,k}(S_{j,b_E}g_j)$.
+So the part of \eqref{eq:rho} over multiples of $b_E$ is $\lfloor M/b_E\rfloor/M$ times an average of the form
+\eqref{eq:rho} with $g_j$ replaced by $S_{j,b_E}g_j$, and it converges. Summing over $E$ gives convergence of the
+average over the $m\le M$ with $\gcd(m,t)=1$ and $\rho(m)=a$, which are exactly the $m\equiv a\pmod t$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+The averages satisfy the uniform estimate
+\begin{equation}\label{eq:unif}
+ \|A_N(f)-A_N(f')\|_2\le K\|f-f'\|_2\qquad(N\ge1),
+\end{equation}
+since $T$ preserves $\mu$; here $K=\prod_j\|g_j\|_\infty$. So the set of $f\in L^2(\mu)$ for which $A_N(f)$ converges
+is closed.
+
+Suppose first that $f\in L^\infty(\mu)$ and $T^Qf=f$ for some $Q\ge1$. If $n\equiv r\pmod Q$ then $p(n)\equiv
+p(r)\pmod Q$, so $T^{p(n)}f=T^{p(r)}f$ and
+\[
+ A_N(f)=\sum_{r=0}^{Q-1}T^{p(r)}f\cdot\frac1N\sum_{\substack{n\le N\\ n\equiv r\ (\mathrm{mod}\ Q)}}\prod_{j=1}^\ell
+ S_{j,n}g_j .
+\]
+Each inner average converges in $L^2(\mu)$ by Lemma~\ref{lem:prog}, and multiplication by the bounded function
+$T^{p(r)}f$ is continuous on $L^2(\mu)$, so $A_N(f)$ converges. If $f\in L^2(\mu)$ and $T^Qf=f$, the truncations
+$f\one_{|f|\le M}$ are bounded, also satisfy $T^Q(f\one_{|f|\le M})=f\one_{|f|\le M}$, and tend to $f$ in $L^2(\mu)$,
+so $A_N(f)$ converges by \eqref{eq:unif}.
+
+A finite linear combination of eigenfunctions whose eigenvalues are roots of unity satisfies $T^Qf=f$, with $Q$ a
+common multiple of the orders of the eigenvalues. These combinations are dense in $H$, so $A_N(f)$ converges for every
+$f\in H$ by \eqref{eq:unif}.
+
+If $p$ is constant, equal to $c$, then for
+bounded $f$, $A_N(f)=T^cf\cdot\frac1N\sum_{n\le N}\prod_jS_{j,n}g_j$ converges by Lemma~\ref{lem:prog} with $Q=1$,
+and \eqref{eq:unif} extends this to $f\in L^2(\mu)$. If $p$ is not constant, write $f=f_H+f_\perp$ with $f_H\in H$
+and $f_\perp\perp H$. Then $A_N(f)=A_N(f_H)+A_N(f_\perp)$, the first term converges, and the second tends to zero by
+Lemma~\ref{lem:orth}. So $A_N(f)$ converges, and its limit is the limit of $A_N(f_H)$. \qed
+
+\section{Computations}
+
+The file \texttt{check\_mixed.py} checks with exact integer and rational arithmetic, for small cases, the identities
+used above: the variance identity for $w(n)$ at $N$ a multiple of the product of the primes in $P$, the degree and
+leading coefficient of $p(q_1m)-p(q_2m)$ for a list of polynomials and primes, the reduction of a residue class to a
+reduced class in the proof of Lemma~\ref{lem:prog}, the inclusion--exclusion identity with $\rho$ for $t\le60$, and the
+average in Remark~\ref{rem:sharp}(a). These computations illustrate the statements and are not used in the proofs. Its
+output is \texttt{CHECK.log}.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{Several polynomial iterates.} Does the conjecture of Charamaras, Koutsogiannis and Tsinas hold for $k=2$,
+for instance for the averages of $T^nF_1\cdot T^{n^2}F_2\cdot S_nG$ with $S$ finitely generated and $T$ not commuting
+with $S$? In the proof of Lemma~\ref{lem:orth} the dilation by two primes leaves correlations
+$\langle T^{p_1(q m)}F_1\,T^{p_2(qm)}F_2,\,T^{p_1(q'm)}F_1\,T^{p_2(q'm)}F_2\rangle$ of products of two orbits, which
+the spectral measure of a single function does not control; the characteristic factor would be a nilfactor rather than
+the rational spectrum, and the second step would need Lemma~\ref{lem:prog} with the indicator of a residue class
+replaced by a nilsequence.
+
+\item \emph{The limit.} When is the limit of \eqref{eq:avg} equal to $\int f\,d\mu\cdot\int\prod_jg_j\,d\mu$, or to
+another explicit expression? For $\ell=1$, $p(n)=n$, ergodic $T$ and pretentiously ergodic $S$ the answer for the product of the
+integrals is \cite[Theorem~B]{C}, in terms of the rational spectrum of $T$ and the pretentious rational spectrum of
+$S$. Our proof describes the limit through
+the limits of the averages in Lemma~\ref{lem:prog}, which \cite[Theorem~1.1]{CKT} gives as existence statements only.
+
+\item \emph{Pointwise convergence.} Do the averages \eqref{eq:avg} converge almost everywhere, for instance for
+$\ell=1$, $p(n)=n^2$ and bounded $f$? The proof of Lemma~\ref{lem:orth} is an $L^2$ estimate obtained from the
+Cauchy--Schwarz inequality over $m$, and it has no maximal-function counterpart.
+
+\item \emph{Non-commuting multiplicative actions.} Lemma~\ref{lem:orth} does not use any commutation between the
+actions $S_j$. Do the averages converge when $S_1,\dots,S_\ell$ are finitely generated but do not commute? The proof
+stops at Lemma~\ref{lem:prog}, which rests on \cite[Theorem~1.1]{CKT}, where commutation is assumed.
+\item \emph{Other iterates.} Let $c>1$ not be an integer. Do the averages of $T^{\lfloor n^c\rfloor}f\cdot
+S_{1,n}g_1\cdots S_{\ell,n}g_\ell$ converge in $L^2$, and does the limit depend on $f$ only through its projection
+onto the $T$-invariant functions? The orthogonality argument of \cite[Lemma~2.15]{C} accepts any integer sequence in
+place of $p(n)$, so the first part of our proof needs only that $\frac1M\sum_{m\le M}\langle T^{\lfloor(q_1m)^c\rfloor
+-\lfloor(q_2m)^c\rfloor}f,f\rangle\to0$ for distinct primes $q_1,q_2$ and $f$ orthogonal to the invariant functions.
+For invariant $f$ the averages converge by \cite[Theorem~1.1]{CKT}, as in Section~\ref{sec:proof}. So the
+question is an equidistribution statement for differences of two dilated Hardy sequences. At rational frequencies the
+integer parts matter, and when $(q_1/q_2)^c$ is rational the two sequences are not independent.
+\end{enumerate}
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics; the author chose the
+project and its list of problems, from which Conjecture~1.5 of \cite{CKT} was taken. Four AI sessions worked on it, two
+OpenAI Codex sessions (model gpt-6.2-sol) and two Claude Opus 5.5 (Anthropic) sessions, one of which consulted a second Claude model acting as reviewer. The first
+Codex session proved
+the case $\ell=1$, $p(n)=n^2$ of Theorem~\ref{thm:main}, with the proofs of Lemma~\ref{lem:orth} for one action and of
+Lemma~\ref{lem:prog} for one action, and the second Codex session refereed that proof without seeing the first
+session's notes, giving Remark~\ref{rem:sharp}(a). One Claude session extended the statement and the proofs to every
+$p\in\Z[x]$ and every $\ell$, pointed to \cite[Lemma~2.15]{C} as the source of the orthogonality argument, and wrote
+the present text, the computations and the open problems. The other Claude session checked the proofs step by step and
+checked the citations against the sources. The orthogonality argument is that of Charamaras \cite{C}, and the
+convergence of multiplicative averages is the theorem of Charamaras, Koutsogiannis and Tsinas \cite{CKT}. No proof
+assistant was used. The human author directed and authorized the final release of this paper, stands behind every
+mathematical claim, citation and any remaining error, and assumes full and sole scholarly responsibility.
+
+\section*{Code and data availability}
+No computation is needed for the proofs. The script \texttt{check\_mixed.py} uses Python~3 and its standard library.
+It checks exactly, in rational arithmetic, small cases of four identities used above: the variance identity behind
+\eqref{eq:unweight} for several finite sets of primes, the degree and leading coefficient of $p(q_1m)-p(q_2m)$ for a
+few polynomials and primes, and, for Lemma~\ref{lem:prog}, the reduction of a residue class $n\equiv r\pmod q$ to a
+class of $m$ with $n=dm$ and the inclusion--exclusion over $\rho$ for $t\le60$. It also computes the averages of
+$i^{n^2}$ in Remark~\ref{rem:sharp}(a). These computations illustrate the statements and are not used in the proofs. Its output is
+\texttt{CHECK.log}. Both are distributed with the source files at
+\url{https://github.com/yspennstate/polynomial-iterate-multiplicative-actions}. The work used Math
+Brain~\cite{MathBrainRepo}.
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\begin{thebibliography}{99}
+
+\bibitem{C}
+D.~Charamaras, \emph{Mean value theorems in multiplicative systems and joint ergodicity of additive and multiplicative
+actions}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), 1883--1937. \url{https://doi.org/10.1090/tran/9321};
+arXiv:2403.13744.
+
+\bibitem{CKT}
+D.~Charamaras, A.~Koutsogiannis and K.~Tsinas, \emph{Multiple ergodic averages for commuting multiplicative actions},
+preprint, arXiv:2609.00405v2, 2026. \url{https://arxiv.org/abs/2609.00405}
+
+\bibitem{We}
+H.~Weyl, \emph{\"Uber die Gleichverteilung von Zahlen mod.\ Eins}, Math.\ Ann.\ \textbf{77} (1916), 313--352.
+\url{https://doi.org/10.1007/BF01475864}
+
+\bibitem{X}
+R.~Xiao, \emph{Some ergodic theorems involving Omega function and their applications}, Ergodic Theory Dynam.\ Systems
+\textbf{46} (2026), 1086--1105. \url{https://doi.org/10.1017/etds.2025.10254}; arXiv:2412.03852.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, October 2026.
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\end{document}

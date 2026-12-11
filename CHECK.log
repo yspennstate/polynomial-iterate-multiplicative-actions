@@ -1,0 +1,12 @@
+variance identity P=[2]: 1/4 <= h=1/2
+variance identity P=[2, 3]: 17/36 <= h=5/6
+variance identity P=[3, 5, 7]: 5564/11025 <= h=71/105
+variance identity P=[2, 5, 11]: 5961/12100 <= h=87/110
+variance identity P=[2, 3, 5, 7]: 33281/44100 <= h=247/210
+dilated polynomials: 225 pairs checked, leading coefficient nonzero
+residue reduction: 820 classes checked
+inclusion-exclusion with rho: 1102 (t, a) pairs checked, t <= 60
+N=    4: average of i^(n^2) = 1/2 + 1/2 i
+N=   40: average of i^(n^2) = 1/2 + 1/2 i
+N= 4000: average of i^(n^2) = 1/2 + 1/2 i
+All checks passed.
